@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Ushtrime Selektorët</title>
+    <style>
+        .my-green { color: green; }
+    </style>
+</head>
+<body>
+    <p id="paragraf-unik">Teksti i vjetër</p>
+
+    <button id="buton-unik">Kliko këtu</button>
+
+    <div id="div-borde">Ky është një div që do ndryshojë kufirin.</div>
+
+    <h2>Titulli i parë</h2>
+    <h2>Titulli i dytë</h2>
+    <h2>Titulli i tretë</h2>
+
+    <p class="klasa-paragraf">Paragraf 1 - klasa e njejtë</p>
+    <p class="klasa-paragraf">Paragraf 2 - klasa e njejtë</p>
+    <p class="klasa-paragraf">Paragraf 3 - klasa e njejtë</p>
+
+    <p>Paragraf i lirë 1</p>
+    <p>Paragraf i lirë 2</p>
+    <p>Paragraf i lirë 3</p>
+    <div id="numri-paragrafeve"></div>
+
+    <ul class="item">
+        <li>Elementi 1</li>
+        <li>Elementi 2</li>
+        <li>Elementi 3</li>
+        <li>Elementi 4</li>
+    </ul>
+
+    <script>
+        const p1 = document.getElementById('paragraf-unik');
+        p1.textContent = "Përshendetje, studentë!";
+
+        const btn = document.getElementById('buton-unik');
+        btn.style.background = 'red';
+
+        const myDiv = document.getElementById('div-borde');
+        myDiv.style.border = '3px solid blue';
+
+        const titujt = document.getElementsByTagName('h2');
+        if (titujt.length > 0) {
+            titujt[0].textContent = "Titulli është ndërruar nga JavaScript!";
+        }
+
+        const paragrafet = document.getElementsByClassName('klasa-paragraf');
+        for (let i = 0; i < paragrafet.length; i++) {
+            paragrafet[i].style.color = 'green';
+        }
+
+        const teGjitheParagrafet = document.getElementsByTagName('p');
+        const total = teGjitheParagrafet.length;
+        document.getElementById('numri-paragrafeve').textContent = 
+            "Numri total i paragrafeve: " + total;
+
+        const lista = document.querySelectorAll('ul.item li');
+        const ngjyrat = ['orange', 'magenta', 'blue', 'brown'];
+        lista.forEach((li, idx) => {
+            li.style.color = ngjyrat[idx % ngjyrat.length];
+        });
+    </script>
+</body>
+</html>
