@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Slide Show</title>
+</head>
+<link rel="stylesheet" href="Slideshow.css">
+<body>
+<div class="slideshow-container">
+    <img id="slideImg" class="slide-image" src="instagram-logo_976174-11.avif" alt="Slideshow Photo" />
+    <div>
+        <button class="slide-btn" onclick="prevSlide()">Previous</button>
+        <button class="slide-btn" onclick="nextSlide()">Next</button>
+    </div>
+    <span class="slide-index" id="slideIndex">1 / 4</span>
+</div>
+<script>
+var arrayimg = [
+    
+]
+
+let currentIndex = 0;
+
+function updateSlide() {
+    document.getElementById('slideImg').src = photos[currentIndex];
+    document.getElementById('slideIndex').textContent = (currentIndex+1) + " / " + photos.length;
+}
+
+function nextSlide() {
+    currentIndex = (currentIndex + 1) % photos.length;
+    updateSlide();
+}
+
+function prevSlide() {
+    currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+    updateSlide();
+}
+</script>
+</body>
+</html>
